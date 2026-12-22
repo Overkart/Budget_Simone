@@ -675,6 +675,10 @@
             .mobile-nav-dock {
                 display: flex;
             }
+
+            .desktop-nav-btns {
+                display: none !important;
+            }
         }
 
         .nav-dock-btn {
@@ -1340,10 +1344,10 @@
                 /* Reduced padding */
             }
 
-            /* Hide Select, Method, Recurring columns on mobile */
+            /* Hide Select, Recurring columns (and Method on initial balance row) on mobile */
             td:nth-child(1),
-            td[data-label="Metodo"],
-            td[data-label="Ricorrente"] {
+            td[data-label="Ricorrente"],
+            .initial-balance-row td[data-label="Metodo"] {
                 display: none !important;
             }
 
@@ -1738,6 +1742,12 @@
                 </div>
 
                 <div style="display:flex; align-items:center; gap:8px;">
+                    <!-- Desktop scroll navigation buttons (hidden on mobile) -->
+                    <div class="desktop-nav-btns" style="display:flex; align-items:center; gap:6px; margin-right:4px;">
+                        <button class="btn-header-secondary" onclick="scrollToTop()" title="Vai all'inizio">⬆️</button>
+                        <button class="btn-header-secondary" onclick="scrollToCurrentDate()" title="Vai a oggi" style="background:var(--accent); color:white; border-color:var(--accent);">📅</button>
+                        <button class="btn-header-secondary" onclick="scrollToBottom()" title="Vai alla fine">⬇️</button>
+                    </div>
                     <button class="btn-header-secondary" onclick="downloadCSV()" title="Esporta CSV">📊</button>
                     <button class="btn-header-secondary" onclick="syncData(false)" title="Sincronizza">🔄</button>
                     <button class="btn-header-secondary" onclick="clearData()" title="Reset Dati">🗑️</button>

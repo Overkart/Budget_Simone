@@ -1340,10 +1340,10 @@
                 /* Reduced padding */
             }
 
-            /* Hide Select, Method, Recurring columns on mobile */
+            /* Hide Select, Recurring columns (and Method on initial balance row) on mobile */
             td:nth-child(1),
-            td[data-label="Metodo"],
-            td[data-label="Ricorrente"] {
+            td[data-label="Ricorrente"],
+            .initial-balance-row td[data-label="Metodo"] {
                 display: none !important;
             }
 
